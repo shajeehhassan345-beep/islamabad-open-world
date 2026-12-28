@@ -1,0 +1,27 @@
+name: Request Unity Activation File (.alf)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  request-activation:
+    name: Generate GitHub Runner .alf (Unity 6000.0.71f1)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate manual activation file (.alf) using unityci/editor
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            -w /workspace \
+            unityci/editor:ubuntu-6000.0.71f1-android-3 \
+            unity-editor -batchmode -nographics -createManualActivationFile -logFile /workspace/activation.log || true
+          ls -la "${{ github.workspace }}"
+
+      - name: Upload .alf artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity_v6000.0.71f1.alf
+          path: |
+            ${{ github.workspace }}/*.alf
+            ${{ github.workspace }}/activation.log
+          if-no-files-found: error
