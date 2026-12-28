@@ -1,0 +1,56 @@
+name: Build Android Release APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Islamabad Open World (Android ARM64 IL2CPP)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'Assets/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build Android APK with Unity 6000.0.71f1
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: 6000.0.71f1
+          targetPlatform: Android
+          androidAppBundle: false
+          androidTargetSdkVersion: AndroidApiLevel35
+          buildMethod: IslamabadOpenWorld.Editor.BuildScript.BuildAndroidRelease
+          buildsPath: build
+          buildName: IslamabadOpenWorld-v1.0.0
+
+      - name: Package clean Unity Project ZIP (without Library)
+        run: |
+          zip -r IslamabadOpenWorld-UnityProject-v1.0.0.zip Assets Packages ProjectSettings README.md
+
+      - name: Upload Release APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IslamabadOpenWorld-Android-APK-v1.0.0
+          path: build/Android/*.apk
+
+      - name: Upload Clean Unity Project ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IslamabadOpenWorld-UnityProject-v1.0.0
+          path: IslamabadOpenWorld-UnityProject-v1.0.0.zip
