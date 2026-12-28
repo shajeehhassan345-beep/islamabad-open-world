@@ -23,11 +23,11 @@ A GTA-style 3D open-world mobile game set in **Islamabad, Pakistan**, built for 
 ## Asset Sources & Licenses
 - All 3D geometry, articulated character rigs, vehicles, PBR textures, UI, and audio clips in this repository are procedurally generated in-engine via C# (`Assets/Scripts/`) with zero third-party proprietary or restrictive assets.
 
-## GitHub Actions CI Setup (APK Build)
-To compile the Android release `.apk` automatically on GitHub Actions:
-1. Open your GitHub repository **Settings → Secrets and variables → Actions**.
-2. Add your Unity license secret (`UNITY_LICENSE` — contents of your `.ulf` file, or `UNITY_EMAIL`, `UNITY_PASSWORD`, and `UNITY_SERIAL`).
-3. Run the **Build Android Release APK** workflow (or push to `main`), then download `IslamabadOpenWorld-Android-APK-v1.0.0` and `IslamabadOpenWorld-UnityProject-v1.0.0` from the workflow artifacts.
+## Building the Android Release APK (Unity 6000.0.71f1)
+1. Open this project folder in **Unity 6000.0.71f1** with **Android Build Support (IL2CPP + SDK/NDK)** installed.
+2. Wait for Unity to import `Packages/manifest.json` (URP, Input System, uGUI, Terrain).
+3. In the top menu bar, click **`Islamabad → Setup Project & Scenes`** to generate `MainMenu.unity`, `IslamabadCity.unity`, URP assets, and Post-Processing.
+4. Click **`Islamabad → Build Android Release APK`** (or **File → Build Profiles → Android → Build**) to compile `build/Android/IslamabadOpenWorld-v1.0.0.apk` (ARM64, IL2CPP, Landscape-only, minSdk 24, targetSdk 35).
 
 ## Known Limitations / Honesty Note
 - This project was authored and pushed from a Linux VM without Unity Editor installed locally; **compilation and runtime playtesting happen in GitHub Actions (`game-ci/unity-builder` on Unity `6000.0.71f1`) or when opened in Unity 6 locally**, not on this VM.
