@@ -27,13 +27,10 @@ jobs:
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           unityVersion: 6000.0.71f1
           targetPlatform: Android
-          androidAppBundle: false
+          androidExportType: androidPackage
           androidTargetSdkVersion: AndroidApiLevel35
           buildMethod: IslamabadOpenWorld.Editor.BuildScript.BuildAndroidRelease
           buildsPath: build
